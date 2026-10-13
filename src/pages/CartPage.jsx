@@ -1,14 +1,11 @@
 import React from 'react';
 import { useSelector, useDispatch } from 'react-redux';
 import { Link } from 'react-router-dom';
-// Импортируем твои экшены со Склада Redux Toolkit
 import { incrementQuantity, decrementQuantity, removeFromCart, clearCart } from '../store/cartSlice';
 
 export default function CartPage() {
   const dispatch = useDispatch();
   const cartItems = useSelector((state) => state.cart.items);
-
-  // 🛠 СЕНЬОРСКИЙ РАСЧЁТ ОБЩЕЙ СУММЫ: БЕЗОПАСНО БЕРЕТ ЦЕНУ ИЗ КОРНЯ ИЛИ ИЗ МАССИВА SIZES
   const totalPrice = cartItems.reduce((sum, item) => {
     const basePrice = item.price 
       ? Number(item.price)
@@ -21,33 +18,24 @@ export default function CartPage() {
   return (
     <div className="min-h-screen bg-[#120703] text-white py-12 px-4 md:px-12 font-sans flex flex-col items-center">
       <div className="max-w-[800px] w-full mx-auto flex flex-col">
-        
-        {/* ХЕДЕР СТРАНИЦЫ КОРЗИНЫ */}
         <div className="flex justify-between items-center border-b border-white/5 pb-6 mb-8 w-full">
           <h1 className="text-3xl font-black uppercase tracking-wide text-white">
             Твой заказ
           </h1>
         </div>
-
-        {/* СПИСОК ТОВАРОВ В КОРЗИНЕ */}
         <div className="w-full space-y-4 text-left flex-1">
           {cartItems.length > 0 ? (
             cartItems.map((item) => {
               const rawImg = item.image || '';
-              // Подтягиваем картинку с домена бэкенда tynybekfood на PythonAnywhere
               const finalImgUrl = rawImg.startsWith('http')
                 ? rawImg
                 : `https://pythonanywhere.com${rawImg.startsWith('/') ? '' : '/'}${rawImg}`;
-
-              // Безопасный забор локальной цены для конкретной карточки
               const currentItemPrice = item.price 
                 ? Number(item.price) 
                 : (item.sizes && item.sizes.length > 0 ? Number(item.sizes[0].price) : 0);
 
               return (
                 <div key={item.id} className="bg-[#1a0c07] p-5 rounded-2xl border border-white/5 shadow-xl flex flex-col sm:flex-row items-center justify-between gap-6 hover:border-white/10 transition group">
-                  
-                  {/* Изображение товара */}
                   <div className="w-20 h-20 rounded-xl overflow-hidden bg-neutral-900 flex-shrink-0 shadow-md">
                     <img
                       src={finalImgUrl || "https://unsplash.com"}
@@ -55,8 +43,6 @@ export default function CartPage() {
                       className="w-full h-full object-cover"
                     />
                   </div>
-
-                  {/* Название и Динамическая цена (Цена * Количество) */}
                   <div className="flex flex-col flex-1 min-w-0 text-center sm:text-left">
                     <h3 className="text-lg font-bold tracking-wide text-white truncate">
                       {item.title}
@@ -65,8 +51,6 @@ export default function CartPage() {
                       {(currentItemPrice * (item.quantity || 1)).toFixed(0)} сом
                     </span>
                   </div>
-
-                  {/* Блок управления количеством штук (Индикатор каунтера) */}
                   <div className="flex items-center gap-3 bg-white/5 px-3 py-1 rounded-full border border-white/5 select-none">
                     <button
                       type="button"
@@ -86,8 +70,6 @@ export default function CartPage() {
                       +
                     </button>
                   </div>
-
-                  {/* Кнопка удаления одной позиции из Склада */}
                   <button
                     type="button"
                     onClick={() => dispatch(removeFromCart(item.id))}
@@ -100,7 +82,6 @@ export default function CartPage() {
               );
             })
           ) : (
-            /* Пустая корзина */
             <div className="py-20 flex flex-col items-center justify-center text-center select-none w-full bg-[#1a0c07] rounded-3xl border border-white/5">
               <span className="text-base text-gray-500 font-light mb-6">
                 Корзина пока пуста, загляни в меню!
@@ -111,8 +92,6 @@ export default function CartPage() {
             </div>
           )}
         </div>
-
-        {/* НИЖНИЙ ИТОГОВЫЙ БЛОК ОПЛАТЫ */}
         {cartItems.length > 0 && (
           <div className="w-full bg-[#1a0c07] p-6 rounded-3xl border border-white/5 mt-8 flex flex-col sm:flex-row justify-between items-center gap-6 text-left shadow-xl select-none">
             <div>

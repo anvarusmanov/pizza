@@ -122,16 +122,12 @@ export default function MenuPage() {
                                                     ? `${Number(item.sizes[0].price).toFixed(0)} сом`
                                                     : "250 сом"}
                                             </span>
-
-                                            {/* Каунтер штучности +/- */}
                                             <div className="flex items-center gap-2 bg-white/5 px-2.5 py-1 rounded-full border border-white/5 select-none">
                                                 <button type="button" onClick={() => handleDecreaseLocal(item.id)} className="text-gray-400 hover:text-white text-xs border-0 bg-transparent outline-none cursor-pointer p-0.5 active:scale-75 transition">-</button>
                                                 <span className="text-xs font-bold min-w-[12px] text-center text-white">{currentQty}</span>
                                                 <button type="button" onClick={() => handleIncreaseLocal(item.id)} className="text-[#ff6b00] hover:text-[#ff8c00] text-xs border-0 bg-transparent outline-none cursor-pointer p-0.5 active:scale-75 transition">+</button>
                                             </div>
                                         </div>
-
-                                        {/* Главная кнопка заказа: Отправляет товар напрямую на Склад Redux */}
                                         <button
                                             type="button"
                                             onClick={() => dispatch(addToCart({ ...item, quantity: currentQty }))}
@@ -147,7 +143,7 @@ export default function MenuPage() {
                     </div>
                 ) : (
                     <div className="text-center text-gray-500 py-20 font-light select-none bg-[#1a0c07] rounded-3xl border border-white/5">
-                        В данной категории пиццы пока не деплоились 🍕
+                        В данной категории пиццы пока не деплоились
                     </div>
                 )}
 

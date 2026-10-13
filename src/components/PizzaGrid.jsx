@@ -53,8 +53,6 @@ export default function PizzaGrid() {
 
               return (
                 <div key={item.id} className="bg-[#1a0c07] p-5 rounded-3xl border border-white/5 shadow-2xl flex flex-col items-center text-center justify-between min-h-[460px] group transition-all duration-300 hover:border-[#ff6b00]/30 hover:scale-[1.02]">
-
-                  {/* 4. ОБОРАЧИВАЕМ КАРТИНКУ В LINK ДЛЯ ПЕРЕХОДА НА ДЕТАЛЬНЫЙ ПРОСМОРТ ПО ID */}
                   <Link to={`/food/${item.id}`} className="w-36 h-36 aspect-square rounded-2xl overflow-hidden flex items-center justify-center bg-neutral-900/50 relative shadow-lg cursor-pointer block">
                     <img
                       src={finalImgUrl || "https://unsplash.com"}
@@ -99,25 +97,19 @@ export default function PizzaGrid() {
                       </div>
                     </div>
 
-                    {/* 5. КНОПКА ORDER NOW: СТУЧИТСЯ В КУРЬЕРА И ОТПРАВЛЯЕТ ТОВАР С ЛОКАЛЬНЫМ КОЛИЧЕСТВОМ НА СКЛАД REDUX */}
-                    {/* ВМЕСТО СТАРЕЙ КНОПКИ ЗАМЕНЯЙ ONCLICK НА ЭТОТ СЕНИОРСКИЙ ВАРИАНТ: */}
-
 <button
   onClick={() => {
-    // 1. Хладнокровно выцепляем базовую цену из массива sizes бэкенда
     const finalPrice = item.sizes && item.sizes.length > 0 
       ? Number(item.sizes[0].price) 
       : Number(item.price || 0);
-
-    // 2. Отправляем на Склад Redux идеально чистый объект, понятный для CartPage
     dispatch(addToCart({ 
       id: item.id,
       title: item.title,
       image: item.image,
       description: item.description,
-      price: finalPrice, // Сюда теперь летит чистая базовая цена за 1 шт!
-      sizes: item.sizes, // Прокидываем массив дальше для проверок в корзине
-      quantity: currentQty // Летит твоё точное количество со стейта (3 или 4 шт)!
+      price: finalPrice,
+      sizes: item.sizes,
+      quantity: currentQty 
     }));
   }}
   className="w-full py-3.5 bg-gradient-to-r from-[#ff8c00] to-[#ff5c00] hover:opacity-95 text-white text-xs font-bold uppercase tracking-widest rounded-full transition active:scale-[0.98] cursor-pointer border-0 outline-none shadow-lg shadow-[#ff6b00]/10"

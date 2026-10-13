@@ -1,7 +1,6 @@
 import image from "../assets/review2.svg"
 
 export default function AboutPage() {
-  // Реальная статистика твоего проекта Pizzashop
   const stats = [
     { value: '100%', label: 'Халяль', desc: 'Готовим только из свежего халяльного мяса и чистых продуктов.' },
     { value: '30 мин', label: 'Доставка', desc: 'Быстро везем заказ в любую точку Оша, чтобы пицца не остыла.' },
@@ -11,8 +10,6 @@ export default function AboutPage() {
   return (
     <div className="min-h-screen bg-[#120703] text-white py-16 px-4 md:px-12 font-sans flex flex-col items-center">
       <div className="max-w-5xl w-full mx-auto">
-        
-        {/* ХЕДЕР СТРАНИЦЫ */}
         <div className="text-center mb-16 select-none">
           <h1 className="text-3xl sm:text-5xl font-black uppercase tracking-wider text-white">
             Пару слов <span className="text-[#ff6b00]">о нас</span>
@@ -21,8 +18,6 @@ export default function AboutPage() {
             Простая история о том, кто мы такие, как мы работаем и почему нам доверяют.
           </p>
         </div>
-
-        {/* ГЛАВНЫЙ БЛОК: КТО МЫ ТАКИЕ */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-20">
           <div className="w-full md:aspect-square overflow-hidden">
             <img 
@@ -44,8 +39,6 @@ export default function AboutPage() {
             </p>
           </div>
         </div>
-
-        {/* КАРТОЧКИ СТАТИСТИКИ */}
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 select-none">
           {stats.map((stat, i) => (
             <div key={i} className="bg-[#1a0c07] p-6 rounded-3xl border border-white/5 shadow-xl text-center flex flex-col items-center justify-center">

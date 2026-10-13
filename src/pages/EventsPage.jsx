@@ -1,9 +1,7 @@
 import React, { useState } from 'react';
-// Импортируем твой готовый секшн мероприятий (проверь правильность пути к файлу!)
 import EventSection from '../components/EventsSection'; 
 
 export default function EventsPage() {
-  // Локальный стейт для формы бронирования столов
   const [formData, setFormData] = useState({
     name: '',
     phone: '',
@@ -14,7 +12,6 @@ export default function EventsPage() {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    // Имитация отправки логов на бэкенд tynybekfood
     console.log('Данные бронирования стола отправлены:', formData);
     setSubmitted(true);
   };
@@ -22,8 +19,6 @@ export default function EventsPage() {
   return (
     <div className="min-h-screen bg-[#120703] text-white py-16 px-4 md:px-12 font-sans flex flex-col items-center">
       <div className="max-w-7xl w-full mx-auto">
-        
-        {/* ХЕДЕР СТРАНИЦЫ МЕРОПРИЯТИЙ */}
         <div className="text-center mb-12 select-none">
           <h1 className="text-3xl sm:text-5xl font-black uppercase tracking-wider text-white">
             Наши <span className="text-[#ff6b00]">События</span>
@@ -32,13 +27,9 @@ export default function EventsPage() {
             Проводи лучшие праздники, свадьбы и пацанские встречи в уютной атмосфере Pizzashop в Оше!
           </p>
         </div>
-
-        {/* ПОВТОРНОЕ ИСПОЛЬЗОВАНИЕ ТВОЕГО ГОТОВОГО КОМПОНЕНТА */}
         <div className="w-full mb-16 bg-[#1a0c07] rounded-3xl p-2 border border-white/5 shadow-2xl">
           <EventSection />
         </div>
-
-        {/* ДОПОЛНИТЕЛЬНЫЙ БЛОК: СЕНЬОРСКАЯ ФОРМА БРОНИРОВАНИЯ СТОЛОВ */}
         <div className="max-w-xl mx-auto bg-[#1a0c07] p-8 rounded-3xl border border-white/5 shadow-xl">
           <h2 className="text-xl sm:text-2xl font-black uppercase tracking-wide text-center mb-6 text-white">
             Забронировать <span className="text-[#ff6b00]">Стол / Банкет</span>

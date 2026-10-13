@@ -99,17 +99,13 @@ export default function MainMenu() {
                         <button onClick={() => handleIncreaseLocal(item.id)} className="text-[#ff6b00] hover:text-[#ff8c00] text-xs border-0 bg-transparent outline-none cursor-pointer p-0.5 active:scale-75 transition">+</button>
                       </div>
                     </div>
-                    {/* ВМЕСТО СТАРЕЙ КНОПКИ ЗАМЕНЯЙ ONCLICK НА ЭТОТ СЕНИОРСКИЙ ВАРИАНТ: */}
 
                     <button
                       type="button"
                       onClick={() => {
-                        // Вытаскиваем цену базового размера из массива sizes бэкенда
                         const finalPrice = item.sizes && item.sizes.length > 0
                           ? Number(item.sizes[0].price)
                           : Number(item.price || 0);
-
-                        // Деплоим на Склад Redux чистый объект с точным каунтером количества!
                         dispatch(addToCart({
                           id: item.id,
                           title: item.title,
@@ -117,7 +113,7 @@ export default function MainMenu() {
                           description: item.description,
                           price: finalPrice,
                           sizes: item.sizes,
-                          quantity: currentQty // Передаем точное количество со стейта MenuPage (3 или 4 шт)
+                          quantity: currentQty 
                         }));
                       }}
                       className="w-full py-3.5 bg-gradient-to-r from-[#ff8c00] to-[#ff5c00] hover:opacity-95 text-white text-xs font-bold uppercase tracking-widest rounded-full transition active:scale-[0.98] cursor-pointer border-0 outline-none shadow-lg shadow-[#ff6b00]/10"
