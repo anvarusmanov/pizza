@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
-import { addToCart } from '../store/cartSlice';
 import api from '../api/axios';
+import { addToCart } from '../store/cartSlice';
 
 export default function MenuPage() {
     const dispatch = useDispatch();
