@@ -1,6 +1,4 @@
 import image from "../assets/review2.svg"
-const mainPizzaImg = "https://unsplash.com";
-const miniPizzasImg = "https://unsplash.com"; 
 
 export default function AboutSection() {
   return (
