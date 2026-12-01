@@ -60,7 +60,7 @@ export default function MenuPage() {
                         Полное <span className="text-[#ff6b00]">Меню</span>
                     </h1>
                     <p className="text-xs sm:text-sm text-gray-400 font-light mt-3 max-w-md mx-auto leading-relaxed">
-                        Выбирай лучшие сочные пиццы в Оше на оригинальном тесте, настроенные напрямую под Redux Toolkit Склад!
+                        Выбирай лучшие сочные пиццы в Оше на оригинальном тесте!
                     </p>
                 </div>
                 <div className="flex flex-wrap justify-center gap-3 mb-12 select-none">
