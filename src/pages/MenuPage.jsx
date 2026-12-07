@@ -21,7 +21,7 @@ export default function MenuPage() {
     ];
 
     useEffect(() => {
-        api.get('/food/')
+        api.get('/pizza')
             .then((res) => {
                 const allFood = res.data.results || res.data || [];
                 setFoods(allFood);

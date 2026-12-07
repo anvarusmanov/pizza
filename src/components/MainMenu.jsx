@@ -12,7 +12,7 @@ export default function MainMenu() {
   const [quantities, setQuantities] = useState({});
 
   useEffect(() => {
-    api.get('/food/')
+    api.get('/pizza')
       .then((res) => {
         const allFood = res.data.results || res.data || [];
         setFoods(allFood.slice(0, 4));

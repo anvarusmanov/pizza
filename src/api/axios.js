@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 const api = axios.create({
-  baseURL: 'https://tynybekfood.pythonanywhere.com/api/v1',
+  baseURL: 'https://6b0e57eb9c7de9cee4061694.mockapi.io',
   headers: {
     'Content-Type': 'application/json',
   }

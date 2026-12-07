@@ -2,6 +2,7 @@ import { lazy, Suspense } from "react";
 import { Routes, Route } from "react-router-dom";
 import Layouts from "./Layouts/Layout";
 import HomePage from "./pages/HomePage";
+import ProfilePage from "./pages/ProfilePage";
 
 const CartPage = lazy(() => import("./pages/CartPage"));
 const MenuPage = lazy(() => import("./pages/MenuPage"));
@@ -24,6 +25,7 @@ export default function App() {
           <Route path="events" element={<EventsPage />} />
           <Route path="about" element={<AboutPage />} />
           <Route path="cart" element={<CartPage />} />
+          <Route path="profile" element={<ProfilePage/>}/>
         </Route>
       </Routes>
     </Suspense>
